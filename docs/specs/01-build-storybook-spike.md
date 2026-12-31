@@ -52,3 +52,18 @@ Open questions to answer during the spike:
 - Does lib mode with `@vitejs/plugin-vue` and `vue-tsc` produce clean declarations, or is `vp pack` needed?
 - How much of `.vue` does Oxlint cover, and is eslint-plugin-vue needed now or later?
 - Which axe integration works with the chosen Storybook version?
+
+### Spike findings (vp 1.12.0, Node 24, Storybook 11.1.2)
+
+Status: complete. Verdict: go.
+
+- **Build: works.** `vp build` (lib mode, `@vitejs/plugin-vue`, per-component entry map, ES only, `vue` external) emits `dist/SpikeButton.js`. `vue-tsc -p` with `emitDeclarationOnly` emits `SpikeButton.vue.d.ts`. `vp pack` not needed.
+- **Declarations:** `vue-tsc` emits `SpikeButton.vue.d.ts`, not `SpikeButton.d.ts` beside the entry. Ticket 02 must point each export's `types` at the `.vue.d.ts` file (or rename on emit).
+- **Gotcha: TypeScript 7.** `vp add typescript` pulls 7.1.2, which breaks vue-tsc 3.4.5 (`ERR_PACKAGE_PATH_NOT_EXPORTED ./lib/tsc`); retried on latest, still broken, and 3.4.5 is the latest vue-tsc. Pinned `typescript@~5.9.3`.
+- **SSR-safe import: works.** A plain Node script imports the built component with no `window` and renders it with `vue/server-renderer`.
+- **Storybook on Vite+: build works.** `storybook` + `@storybook/vue3-vite` + `@storybook/addon-a11y` (all 11.1.2) run `storybook build` successfully with a minimal `.storybook/main.ts`; axe is bundled. pnpm ignores the `esbuild` build script (`allowBuilds: esbuild: false`, no visible impact). Storybook creates `.storybook/storybook.lock` (gitignored here). Dev script binds `127.0.0.1`.
+- **Story render: confirmed** manually in `storybook dev` (button renders).
+- **axe: confirmed** manually; the Accessibility panel runs on `Spike/SpikeButton` in `storybook dev` with `@storybook/addon-a11y`.
+- **Verdict: go** on Vite+ for build and Storybook. No fallback needed.
+- **Oxlint on `.vue`** (reproduce: `vpr lint:probe` on `spike/fixtures/Lint.vue`): lints the `<script>` block only. Caught `debugger`; did not flag unused var, `==`, or the template (`v-for` without `:key`). Default rules are thin. eslint-plugin-vue is needed for template rules; decide in ticket 06.
+- **Fallback playground:** not set up since Storybook builds. Revisit only if the dev-mode check fails.
