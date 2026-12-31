@@ -1,6 +1,6 @@
 {
   "name": "@spiritsystems/ss-ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Vue 3 component library over daisyUI 5 and Tailwind CSS 4.",
   "license": "MIT",
   "repository": {
