@@ -65,3 +65,12 @@ Open questions:
 - Does Oxlint give enough `.vue` coverage, or is `eslint-plugin-vue` needed now rather than later?
 - Exact list of daisyUI 5 and Tailwind CSS 4 versions to pin.
 - Node and package-manager versions to set in the package engines field.
+
+### Implementation notes
+
+- **Catalogue:** Storybook (spike go). No playground. `storybook build` runs on the scaffold; no stories yet.
+- **Build:** `vp build` lib mode + `vue-tsc` declarations; `vp pack` not needed. `theme.css` is copied to `dist/` by the build script. Per-component entries are added to `vite.config.ts` as components land. Declarations emit as `X.vue.d.ts`; each component's `exports.types` must point there.
+- **Lint/format:** configured in `vite.config.ts` (`lint`, `fmt`); `.oxfmtrc`/`.oxlintrc` files are not read in Vite+ mode. Oxlint `.vue` coverage stays thin (see spike); `eslint-plugin-vue` deferred to ticket 06.
+- **Typecheck:** `vite.config.ts` is excluded from `vue-tsc`; TypeScript 5.9 crashes on it (`Debug Failure` in `checkExportAssignment`). TypeScript pinned to `~5.9.3` (7.x breaks vue-tsc).
+- **Pins:** daisyUI `~5.8.3`, Tailwind CSS `~4.3.5` (dev); peers `daisyui ^5`, `tailwindcss ^4`, `vue ^3.5`. Node `>=22`, pnpm `11.20.0`.
+- **Theme:** `theme.css` is `@plugin 'daisyui'` plus `--ss-*` tokens (placeholder set; later tickets extend). Consumers import `tailwindcss` first, then the theme, then `@source` the package dist.
