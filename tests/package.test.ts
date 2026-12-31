@@ -36,6 +36,34 @@ test.skipIf(!existsSync(resolve(root, 'dist/index.js')))(
   },
 )
 
+test('publishes to GitHub Packages', () => {
+  expect(pkg.publishConfig.registry).toBe('https://npm.pkg.github.com')
+})
+
+test.skipIf(!existsSync(resolve(root, 'dist/index.js')))(
+  'packed tarball contains only built output and metadata',
+  () => {
+    const { files } = JSON.parse(
+      execFileSync('pnpm', ['pack', '--dry-run', '--json'], {
+        cwd: root,
+        encoding: 'utf8',
+      }),
+    )
+    const paths: string[] = files.map((f: { path: string }) => f.path)
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        'dist/index.js',
+        'dist/index.d.ts',
+        'dist/theme.css',
+        'package.json',
+      ]),
+    )
+    for (const path of paths) {
+      expect(path, path).toMatch(/^(dist\/|package\.json$|README|LICENSE|CHANGELOG)/)
+    }
+  },
+)
+
 test.skipIf(!existsSync(resolve(root, 'dist/theme.css')))(
   'consumer Tailwind build resolves theme.css to daisyUI and tokens',
   () => {
