@@ -1,0 +1,13 @@
+/*
+ * Consumer usage (in the app's main CSS):
+ *   @import 'tailwindcss';
+ *   @import '@spiritsystems/ss-ui/theme.css';
+ *   @source '../node_modules/@spiritsystems/ss-ui/dist';
+ */
+@plugin 'daisyui';
+
+:root {
+  --ss-radius-control: var(--radius-field, 0.25rem);
+  --ss-focus-ring-width: 2px;
+  --ss-focus-ring-offset: 2px;
+}
