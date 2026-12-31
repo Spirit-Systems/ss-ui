@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "description": "Vue 3 component library over daisyUI 5 and Tailwind CSS 4.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Spirit-Systems/ss-ui.git"
+  },
   "files": [
     "dist"
   ],
@@ -18,6 +22,10 @@
     "./theme.css": "./dist/theme.css",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "build": "vp build && vue-tsc -p tsconfig.build.json && cp src/theme.css dist/theme.css",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
@@ -27,9 +35,13 @@
     "test": "vp test run",
     "check": "pnpm lint && pnpm fmt:check && pnpm typecheck && pnpm test",
     "storybook": "storybook dev -p 6006 -h 127.0.0.1",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm check && pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@storybook/addon-a11y": "^11.1.2",
     "@storybook/vue3-vite": "^11.1.2",
     "@tailwindcss/cli": "~4.3.5",
