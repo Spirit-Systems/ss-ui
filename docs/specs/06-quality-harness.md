@@ -47,6 +47,12 @@ Set up one quality harness on top of the package scaffold: Vitest with Vue Test 
 
 ## Further Notes
 
+Findings (ticket 06):
+
+- Oxlint `.vue` coverage: script blocks are linted (verified: `debugger` in `<script setup>` fails). Template-specific rules (duplicate `v-if`, missing `v-for` key) were not reported with the `vue` plugin and `correctness`/`suspicious` at error, so template mistakes are not caught. `eslint-plugin-vue` remains the fallback, deferred.
+- Oxlint warnings do not fail the run, so `correctness` and `suspicious` are configured as errors in `vite.config.ts`. The `unicorn` plugin is left off (noisy `no-array-sort`).
+- `pnpm check` runs lint, format check, typecheck (source and the build tsconfig that emits declarations) and tests. CI (`.github/workflows/ci.yml`) runs that command; the release job runs it too. Minimum Node is 22.
+
 Open questions:
 
 - Does Oxlint cover `.vue` templates well enough, or is `eslint-plugin-vue` needed from the start?
