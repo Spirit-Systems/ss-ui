@@ -28,7 +28,7 @@
   },
   "scripts": {
     "build": "vp build && vue-tsc -p tsconfig.build.json && cp src/theme.css dist/theme.css",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json && vue-tsc --noEmit -p tsconfig.build.json",
     "lint": "vp lint",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",

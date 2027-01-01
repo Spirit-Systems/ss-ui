@@ -22,6 +22,8 @@ export default defineConfig({
     ignorePatterns: ['dist/**', 'storybook-static/**', 'spike/**', 'docs/**', 'pnpm-lock.yaml'],
   },
   lint: {
+    plugins: ['typescript', 'oxc', 'vue'],
+    categories: { correctness: 'error', suspicious: 'error' },
     ignorePatterns: ['dist/**', 'storybook-static/**', 'spike/**'],
   },
 })
