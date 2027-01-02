@@ -158,9 +158,29 @@ describe('SSPopover', () => {
 
   test.each([{}, { as: 'a', href: '#more' }])('a disabled trigger does not open %o', async (as) => {
     await mountPopover({ trigger: { ...as, disabled: true } })
-    trigger().click()
+    // Clicked through a child: jsdom drops `click()` on a disabled button itself.
+    trigger().appendChild(document.createElement('span')).click()
     await settle()
     expect(dialog()).toBeNull()
+  })
+
+  test('opens again once the trigger is re-enabled', async () => {
+    const disabled = ref(true)
+    mount(
+      defineComponent({
+        render: () =>
+          h(SSPopover, null, () => [
+            h(SSPopoverTrigger, { as: 'a', href: '#more', disabled: disabled.value }, () => 'More'),
+            h(SSPopoverContent, null, () => 'Detail'),
+          ]),
+      }),
+      { attachTo: document.body },
+    )
+    await settle()
+    disabled.value = false
+    await settle()
+    await open()
+    expect(dialog()).not.toBeNull()
   })
 
   test.each(

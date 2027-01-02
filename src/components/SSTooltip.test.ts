@@ -66,6 +66,17 @@ describe('SSTooltip', () => {
     expect(tooltip()).toBeNull()
   })
 
+  test('stays open while the pointer is over the content', async () => {
+    await mountTooltip()
+    await pointer('pointermove')
+    await pointer('pointerleave')
+    content()!.dispatchEvent(
+      new MouseEvent('pointermove', { bubbles: true, clientX: 500, clientY: 500 }),
+    )
+    await settle()
+    expect(tooltip()).not.toBeNull()
+  })
+
   test("waits for Reka's default delay before opening", async () => {
     await mountTooltip({ root: { delayDuration: undefined } })
     await pointer('pointermove')
