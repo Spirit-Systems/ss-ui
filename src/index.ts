@@ -34,3 +34,12 @@ export { default as SSTabsList } from './components/SSTabsList.vue'
 export { default as SSTab } from './components/SSTab.vue'
 export { default as SSTabPanel } from './components/SSTabPanel.vue'
 export type { SSTabsSize, SSTabsVariant } from './components/SSTabs.types'
+export { default as SSDropdownMenu } from './components/SSDropdownMenu.vue'
+export { default as SSDropdownMenuTrigger } from './components/SSDropdownMenuTrigger.vue'
+export { default as SSDropdownMenuContent } from './components/SSDropdownMenuContent.vue'
+export { default as SSDropdownMenuItem } from './components/SSDropdownMenuItem.vue'
+export type {
+  SSDropdownMenuAlign,
+  SSDropdownMenuSide,
+  SSDropdownMenuSize,
+} from './components/SSDropdownMenu.types'
