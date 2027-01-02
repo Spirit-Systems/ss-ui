@@ -69,7 +69,7 @@ const items = computed(() => {
 </script>
 
 <template>
-  <nav :aria-label="label">
+  <nav :aria-label="label" class="max-w-full overflow-x-auto p-1">
     <ul class="join">
       <li v-for="item in items" :key="item.key">
         <template v-if="item.bind">

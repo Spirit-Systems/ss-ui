@@ -76,7 +76,8 @@ describe('SSPagination', () => {
     })
     expect(wrapper.element.tagName).toBe('NAV')
     expect(wrapper.attributes('aria-label')).toBe('Pagination')
-    expect(wrapper.classes()).toContain('mt-4')
+    // Scrolls rather than overflowing a narrow page; the padding keeps focus rings unclipped.
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['mt-4', 'overflow-x-auto', 'p-1']))
     expect(wrapper.attributes('data-testid')).toBe('p')
     expect(render({ label: 'Results' }).attributes('aria-label')).toBe('Results')
   })
