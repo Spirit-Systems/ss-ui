@@ -32,7 +32,7 @@ describe('SSToastRegion', () => {
     )
     await trigger.trigger('click')
     expect(region.classes()).toContain('toast')
-    expect(items(region).map((item) => item.find('span').text())).toEqual(['Saved'])
+    expect(items(region).map((item) => item.find('[data-message]').text())).toEqual(['Saved'])
   })
 
   test('shows toasts triggered before it mounted', async () => {
@@ -64,9 +64,44 @@ describe('SSToastRegion', () => {
     const region = await mountRegion()
     for (let n = 1; n <= 6; n++) ssToast(`Toast ${n}`)
     await nextTick()
-    expect(items(region).map((item) => item.find('span').text())).toEqual(
+    expect(items(region).map((item) => item.find('[data-message]').text())).toEqual(
       [2, 3, 4, 5, 6].map((n) => `Toast ${n}`),
     )
+  })
+
+  test('keeps unread errors when newer toasts overflow the cap', async () => {
+    const region = await mountRegion()
+    ssToast('Broken', { variant: 'error' })
+    for (let n = 1; n <= 5; n++) ssToast(`Toast ${n}`)
+    await nextTick()
+    expect(items(region).map((item) => item.find('[data-message]').text())).toEqual([
+      'Broken',
+      ...[2, 3, 4, 5].map((n) => `Toast ${n}`),
+    ])
+  })
+
+  test('pauses auto-dismiss while hovered or focused', async () => {
+    const region = await mountRegion()
+    ssToast('Held', { duration: 100 })
+    await nextTick()
+    const item = items(region)[0]!
+
+    await item.trigger('pointerenter')
+    await item.trigger('focusin')
+    await item.trigger('pointerleave')
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(region.text()).toContain('Held')
+
+    await item.trigger('focusout')
+    await vi.advanceTimersByTimeAsync(100)
+    expect(region.text()).not.toContain('Held')
+  })
+
+  test('does not overflow the timer on a huge duration', async () => {
+    const region = await mountRegion()
+    ssToast('Long', { duration: Number.MAX_SAFE_INTEGER })
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(region.text()).toContain('Long')
   })
 
   test('auto-dismisses after the default or given duration, and never for 0', async () => {
@@ -92,7 +127,7 @@ describe('SSToastRegion', () => {
     const second = ssToast('Second')
     await nextTick()
 
-    await region.find('button[aria-label="Dismiss notification"]').trigger('click')
+    await region.find('button[aria-label="Dismiss: First"]').trigger('click')
     expect(region.text()).not.toContain('First')
     ssDismissToast(second)
     await nextTick()

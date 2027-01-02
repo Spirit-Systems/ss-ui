@@ -9,19 +9,26 @@ export interface Toast extends SSToastOptions {
 
 const MAX_TOASTS = 5
 const DEFAULT_DURATION = 5000
+// setTimeout overflows above this and fires at once.
+const MAX_DURATION = 2 ** 31 - 1
 
 export const toasts = shallowRef<Toast[]>([])
 let nextId = 0
 
 /**
- * Shows a toast in `SSToastRegion` and returns its id. Only the newest five are kept.
+ * Shows a toast in `SSToastRegion` and returns its id. Past five, the oldest non-error is dropped first.
  * Does nothing on the server, where module state is shared between requests.
  */
 export function ssToast(message: string, options: SSToastOptions = {}): number {
   const id = ++nextId
   if (typeof window === 'undefined') return id
-  const toast = { ...options, id, message, duration: options.duration ?? DEFAULT_DURATION }
-  toasts.value = [...toasts.value, toast].slice(-MAX_TOASTS)
+  const duration = Math.min(options.duration ?? DEFAULT_DURATION, MAX_DURATION)
+  const kept = [...toasts.value]
+  if (kept.length >= MAX_TOASTS) {
+    const oldestNonError = kept.findIndex((toast) => toast.variant !== 'error')
+    kept.splice(Math.max(oldestNonError, 0), 1)
+  }
+  toasts.value = [...kept, { ...options, id, message, duration }]
   return id
 }
 
