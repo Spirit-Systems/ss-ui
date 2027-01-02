@@ -9,7 +9,7 @@ export default defineConfig({
       entry: { index: 'src/index.ts' },
       formats: ['es'],
     },
-    rollupOptions: { external: ['vue'] },
+    rollupOptions: { external: ['vue', 'reka-ui'] },
   },
   test: {
     environment: 'jsdom',
