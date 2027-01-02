@@ -48,6 +48,7 @@ describe('SSToastRegion', () => {
       ssToast('Message', { variant })
       await nextTick()
       expect(items(region)[0]!.classes()).toContain(`alert-${variant}`)
+      expect(items(region)[0]!.find('[aria-hidden="true"]').text()).not.toBe('')
     },
   )
 
