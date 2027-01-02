@@ -38,3 +38,12 @@ export { default as SSTable } from './components/SSTable.vue'
 export type { SSTableSize } from './components/SSTable.types'
 export { default as SSPagination } from './components/SSPagination.vue'
 export type { SSPaginationSize } from './components/SSPagination.types'
+export { default as SSDropdownMenu } from './components/SSDropdownMenu.vue'
+export { default as SSDropdownMenuTrigger } from './components/SSDropdownMenuTrigger.vue'
+export { default as SSDropdownMenuContent } from './components/SSDropdownMenuContent.vue'
+export { default as SSDropdownMenuItem } from './components/SSDropdownMenuItem.vue'
+export type {
+  SSDropdownMenuAlign,
+  SSDropdownMenuSide,
+  SSDropdownMenuSize,
+} from './components/SSDropdownMenu.types'
