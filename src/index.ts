@@ -49,3 +49,11 @@ export type {
   SSDropdownMenuSide,
   SSDropdownMenuSize,
 } from './components/SSDropdownMenu.types'
+export { default as SSPopover } from './components/SSPopover.vue'
+export { default as SSPopoverTrigger } from './components/SSPopoverTrigger.vue'
+export { default as SSPopoverContent } from './components/SSPopoverContent.vue'
+export type { SSPopoverAlign, SSPopoverSide } from './components/SSPopover.types'
+export { default as SSTooltip } from './components/SSTooltip.vue'
+export { default as SSTooltipTrigger } from './components/SSTooltipTrigger.vue'
+export { default as SSTooltipContent } from './components/SSTooltipContent.vue'
+export type { SSTooltipAlign, SSTooltipSide, SSTooltipVariant } from './components/SSTooltip.types'
